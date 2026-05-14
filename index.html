@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Cyber Suit Warriors: History of Ultraman</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #E53935;
+  --primary-dark: #B71C1C;
+  --secondary: #1E88E5;
+  --secondary-dark: #1565C0;
+  --accent: #FFD600;
+  --accent-glow: #FFEA00;
+  --bg-dark: #0D1B2A;
+  --bg-card: #1B2838;
+  --bg-card2: #243447;
+  --text-light: #E0E0E0;
+  --text-muted: #90A4AE;
+  --silver: #B0BEC5;
+  --gold: #FFC107;
+  --success: #4CAF50;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg-dark);
+  color: var(--text-light);
+  margin: 0; padding: 0;
+  overflow-x: hidden;
+}
+h1, h2, h3, .step-badge { font-family: 'Fredoka One', cursive; }
+
+/* Progress Bar */
+#progress-bar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(13,27,42,0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid var(--primary);
+  padding: 8px 16px;
+  display: flex; align-items: center; gap: 10px;
+}
+#progress-steps { display: flex; gap: 6px; flex: 1; justify-content: center; }
+.step-dot {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--bg-card2);
+  border: 2px solid var(--silver);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 800; color: var(--silver);
+  transition: all 0.4s ease;
+  cursor: pointer;
+}
+.step-dot.completed {
+  background: var(--success);
+  border-color: var(--success);
+  color: white;
+}
+.step-dot.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+}
+#progress-text {
+  font-size: 13px; font-weight: 700;
+  color: var(--accent); white-space: nowrap;
+}
+
+/* Sections */
+.step-section {
+  scroll-margin-top: 70px;
+  min-height: 100vh;
+  padding: 80px 20px 40px;
+  position: relative;
+}
+.step-section::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--accent), var(--secondary));
+}
+
+/* Step Badge */
+.step-header { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+.step-badge {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: var(--bg-card2);
+  border: 3px solid var(--silver);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; color: var(--silver);
+  transition: all 0.5s ease; flex-shrink: 0;
+}
+.step-badge.completed {
+  background: var(--success);
+  border-color: var(--success);
+  color: white;
+}
+.step-title { font-size: 1.5rem; color: var(--accent); margin: 0; }
+.step-subtitle { font-size: 1rem; color: var(--text-muted); margin: 0; }
+
+/* Connector */
+.step-connector {
+  width: 3px; height: 40px; margin: 0 auto;
+  background: linear-gradient(to bottom, var(--primary), var(--accent));
+  border-radius: 2px;
+}
+
+/* Buttons */
+.btn-complete {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 52px; padding: 12px 32px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white; font-family: 'Fredoka One', cursive;
+  font-size: 1.15rem; border: none; border-radius: 16px;
+  cursor: pointer; transition: all 0.3s ease;
+  box-shadow: 0 4px 16px rgba(229,57,53,0.4);
+  margin-top: 20px;
+}
+.btn-complete:active { transform: scale(0.95); }
+.btn-complete:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn-complete:hover { box-shadow: 0 6px 24px rgba(229,57,53,0.6); }
+
+/* Cards */
+.info-card {
+  background: var(--bg-card);
+  border-radius: 16px;
+  padding: 20px;
+  border: 2px solid transparent;
+  transition: border-color 0.3s;
+}
+.info-card:hover { border-color: var(--accent); }
+
+/* Mystery pulse */
+@keyframes pulse-border {
+  0%, 100% { box-shadow: 0 0 20px rgba(229,57,53,0.3); }
+  50% { box-shadow: 0 0 40px rgba(229,57,53,0.7), 0 0 60px rgba(255,214,0,0.3); }
+}
+.pulse-mystery { animation: pulse-border 2s ease-in-out infinite; }
+
+/* Float animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+.float-anim { animation: float 3s ease-in-out infinite; }
+
+/* Wiggle */
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-8deg); }
+  75% { transform: rotate(8deg); }
+}
+
+/* Confetti */
+.confetti-particle {
+  position: fixed; top: -10px; z-index: 999;
+  width: 10px; height: 10px; border-radius: 2px;
+  animation: confetti-fall linear forwards;
+  pointer-events: none;
+}
+@keyframes confetti-fall {
+  0% { opacity: 1; transform: translateY(0) rotate(0deg); }
+  100% { opacity: 0; transform: translateY(100vh) rotate(720deg); }
+}
+
+/* Checklist */
+.check-item {
+  display: flex; align-items: center; gap: 14px;
+  background: var(--bg-card2);
+  padding: 14px 18px; border-radius: 14px;
+  cursor: pointer; transition: all 0.3s;
+  min-height: 56px; font-size: 1.05rem; font-weight: 600;
+  user-select: none;
+}
+.check-item.checked {
+  background: rgba(76,175,80,0.2);
+  border-color: var(--success);
+}
+.check-item .check-box {
+  width: 32px; height: 32px; border-radius: 8px;
+  border: 3px solid var(--silver);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; transition: all 0.3s;
+  font-size: 18px;
+}
+.check-item.checked .check-box {
+  background: var(--success);
+  border-color: var(--success);
+  color: white;
+}
+
+/* Sorter Game */
+.sorter-zone {
+  min-height: 120px; border-radius: 16px;
+  padding: 12px; display: flex; flex-wrap: wrap;
+  gap: 8px; justify-content: center; align-items: flex-start;
+  transition: all 0.3s;
+}
+.sorter-item {
+  padding: 10px 16px; border-radius: 12px;
+  font-weight: 700; font-size: 0.95rem;
+  cursor: grab; transition: all 0.2s;
+  user-select: none; min-height: 48px;
+  display: flex; align-items: center; gap: 6px;
+}
+.sorter-item:active { transform: scale(1.05); }
+.sorter-item.dragging { opacity: 0.5; }
+.sorter-item.placed { opacity: 0.3; pointer-events: none; }
+
+/* Chronos Game */
+.chronos-item {
+  background: var(--bg-card2);
+  border: 2px solid var(--silver);
+  padding: 14px 18px; border-radius: 14px;
+  cursor: grab; font-weight: 700;
+  display: flex; align-items: center; gap: 12px;
+  min-height: 56px; transition: all 0.3s;
+  user-select: none;
+}
+.chronos-item:active { transform: scale(1.02); border-color: var(--accent); }
+.chronos-item.correct {
+  border-color: var(--success);
+  background: rgba(76,175,80,0.15);
+}
+.chronos-item.wrong {
+  border-color: var(--primary);
+  background: rgba(229,57,53,0.15);
+}
+
+/* Activity Cards */
+.activity-card {
+  background: var(--bg-card);
+  border-radius: 16px; padding: 18px;
+  cursor: pointer; transition: all 0.3s;
+  border: 2px solid var(--bg-card2);
+  min-height: 80px; display: flex;
+  align-items: center; gap: 14px;
+  user-select: none;
+}
+.activity-card.done {
+  border-color: var(--success);
+  background: rgba(76,175,80,0.1);
+}
+.activity-card .act-icon {
+  width: 48px; height: 48px; border-radius: 12px;
+  background: var(--bg-card2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; flex-shrink: 0;
+}
+
+/* Watermark */
+.watermark-logo {
+  position: fixed; z-index: -1;
+  opacity: 0.04; pointer-events: none;
+  animation: float 8s ease-in-out infinite;
+}
+
+/* Discussion Bubble */
+.discuss-bubble {
+  background: linear-gradient(135deg, rgba(30,136,229,0.15), rgba(255,214,0,0.1));
+  border: 2px dashed var(--secondary);
+  border-radius: 16px; padding: 16px;
+  margin: 16px 0;
+}
+
+/* Ultraman SVG styles */
+.ultra-svg { filter: drop-shadow(0 0 12px rgba(229,57,53,0.5)); }
+
+/* ===== Ultraman VS Kaiju Battle Animation ===== */
+@keyframes ultra-arm-cross {
+  0%, 10% { transform: rotate(0deg) translateX(0); }
+  15%, 70% { transform: rotate(-45deg) translateX(-8px); }
+  75%, 100% { transform: rotate(0deg) translateX(0); }
+}
+@keyframes ultra-arm-right {
+  0%, 10% { transform: rotate(0deg) translateX(0); }
+  15%, 70% { transform: rotate(45deg) translateX(8px); }
+  75%, 100% { transform: rotate(0deg) translateX(0); }
+}
+@keyframes beam-grow {
+  0%, 14% { opacity: 0; transform: scaleX(0); }
+  18% { opacity: 1; transform: scaleX(0.03); }
+  50% { opacity: 1; transform: scaleX(1); }
+  65% { opacity: 1; transform: scaleX(1); }
+  70% { opacity: 0; transform: scaleX(0); }
+  100% { opacity: 0; transform: scaleX(0); }
+}
+@keyframes kaiju-hit {
+  0%, 60% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  64% { transform: translateY(-10px) rotate(0deg); opacity: 0.9; }
+  76% { transform: translateY(10px) rotate(25deg); opacity: 0.6; }
+  90% { transform: translateY(35px) rotate(70deg); opacity: 0.2; }
+  100% { transform: translateY(50px) rotate(90deg); opacity: 0; }
+}
+@keyframes explosion-ring {
+  0%, 60% { r: 5; opacity: 0; }
+  65% { r: 15; opacity: 0.9; }
+  80% { r: 35; opacity: 0.4; }
+  100% { r: 50; opacity: 0; }
+}
+@keyframes ultra-timer-blink {
+  0%, 55% { fill: #FFD600; }
+  60%, 100% { fill: #FF1744; }
+}
+.battle-svg .ultra-left-arm {
+  transform-origin: 80px 165px;
+  animation: ultra-arm-cross 4s ease-in-out infinite;
+}
+.battle-svg .ultra-right-arm {
+  transform-origin: 120px 165px;
+  animation: ultra-arm-right 4s ease-in-out infinite;
+}
+.battle-svg .beam-line {
+  animation: beam-grow 4s ease-in-out infinite;
+}
+.battle-svg .kaiju-group {
+  transform-origin: 80px 150px;
+  animation: kaiju-hit 4s ease-in-out infinite;
+}
+.battle-svg .explosion-ring {
+  animation: explosion-ring 4s ease-out infinite;
+}
+.battle-svg .timer-blink {
+  animation: ultra-timer-blink 4s ease-in-out infinite;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .step-title { font-size: 1.25rem; }
+  .step-section { padding: 70px 14px 30px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Progress Bar -->
+<div id="progress-bar">
+  <img src="magikidlogo.png" alt="Magikid" style="height:30px;">
+  <div id="progress-steps"></div>
+  <span id="progress-text">0/6 Steps</span>
+</div>
+
+<!-- Watermark Logos -->
+<img src="magikidlogo.png" class="watermark-logo" style="top:20%;left:5%;width:120px;animation-delay:0s;">
+<img src="magikidlogo.png" class="watermark-logo" style="top:50%;right:5%;width:100px;animation-delay:2s;">
+<img src="magikidlogo.png" class="watermark-logo" style="top:75%;left:10%;width:80px;animation-delay:4s;">
+<img src="magikidlogo.png" class="watermark-logo" style="top:35%;right:12%;width:90px;animation-delay:6s;">
+
+<!-- ==================== STEP 1: THE MYSTERY ==================== -->
+<section id="step1" class="step-section" style="background: linear-gradient(180deg, #0D1B2A 0%, #1A1A2E 100%);">
+  <div class="max-w-2xl mx-auto">
+    <div class="step-header">
+      <div class="step-badge" id="badge1">1</div>
+      <div>
+        <h2 class="step-title">🚨 The Mystery</h2>
+        <p class="step-subtitle">Something strange is happening...</p>
+      </div>
+    </div>
+
+    <!-- Hero with Logo -->
+    <div class="text-center mb-6">
+      <img src="magikidlogo.png" alt="Magikid" class="mx-auto mb-4" style="height:60px;">
+      <h1 class="text-3xl md:text-4xl font-bold mb-2" style="font-family:'Fredoka One';color:var(--accent);text-shadow:0 0 20px rgba(255,214,0,0.4);">
+        Cyber Suit Warriors
+      </h1>
+      <p class="text-xl" style="color:var(--primary);font-family:'Fredoka One';">History of Ultraman</p>
+    </div>
+
+    <!-- Pulsing Mystery Card -->
+    <div class="info-card pulse-mystery text-center mb-6" style="border:2px solid var(--primary);">
+      <div class="text-5xl mb-4">🌌</div>
+      <h3 class="text-xl font-bold mb-3" style="color:var(--accent);">A Dark Shadow Falls!</h3>
+      <p class="text-base leading-relaxed" style="color:var(--text-light);">
+        Oh no! A mysterious dark energy is spreading across the galaxy! <br>
+        The light of the Ultra Heroes is fading... <br>
+        <strong style="color:var(--primary);">Who will protect the Earth?</strong> <br>
+        We need YOU to discover the secret history of Ultraman and bring back the light!
+      </p>
+    </div>
+
+    <!-- Interactive: Strike a Hero Pose! -->
+    <div class="info-card text-center mb-4">
+      <p class="text-lg font-bold mb-3" style="color:var(--secondary);">⚡ Quick! Strike Your Best Hero Pose! ⚡</p>
+      <p style="color:var(--text-muted);">Stand up tall, raise your arms like Ultraman's signature cross — hold for 5 seconds!</p>
+      <div class="text-6xl my-4 float-anim">🦸</div>
+      <p class="text-sm" style="color:var(--text-muted);">Count: 1... 2... 3... 4... 5! Great job! 💪</p>
+    </div>
+
+    <!-- Discussion -->
+    <div class="discuss-bubble">
+      <p class="font-bold" style="color:var(--secondary);">💬 Talk to a friend:</p>
+      <p>"If YOU were a hero from outer space, what color would your suit be? Why?"</p>
+    </div>
+
+    <div class="text-center">
+      <button class="btn-complete" onclick="completeStep(1)">I Did It! 🎉</button>
+    </div>
+  </div>
+</section>
+
+<div class="step-connector"></div>
+
+<!-- ==================== STEP 2: MEET THE SUBJECT ==================== -->
+<section id="step2" class="step-section" style="background: linear-gradient(180deg, #1A1A2E 0%, #16213E 100%);">
+  <div class="max-w-2xl mx-auto">
+    <div class="step-header">
+      <div class="step-badge" id="badge2">2</div>
+      <div>
+        <h2 class="step-title">👁️ Meet the Subject</h2>
+        <p class="step-subtitle">Get to know Ultraman!</p>
+      </div>
+    </div>
+
+    <!-- Interactive Ultraman SVG Character -->
+    <div class="info-card text-center mb-4 cursor-pointer" onclick="animateCharacter()" id="ultra-character-card">
+      <p class="text-sm font-bold mb-2" style="color:var(--accent);">👆 Tap to make Ultraman move!</p>
+      <svg id="ultra-character" viewBox="0 0 200 280" width="160" height="220" class="mx-auto ultra-svg" style="transition: transform 0.3s;">
+        <!-- Body -->
+        <ellipse cx="100" cy="200" rx="40" ry="55" fill="#E53935"/>
+        <!-- Chest stripe -->
+        <path d="M75 175 L100 160 L125 175 L100 195 Z" fill="#1E88E5" opacity="0.9"/>
+        <!-- Timer light on chest -->
+        <circle cx="100" cy="180" r="8" fill="#FFD600" stroke="#FFC107" stroke-width="2" id="timer-light">
+          <animate attributeName="opacity" values="1;0.4;1" dur="2s" repeatCount="indefinite"/>
+        </circle>
+        <!-- Head -->
+        <ellipse cx="100" cy="115" rx="30" ry="35" fill="#E53935"/>
+        <!-- Silver face area -->
+        <ellipse cx="100" cy="120" rx="24" ry="26" fill="#B0BEC5"/>
+        <!-- Eyes -->
+        <ellipse cx="88" cy="112" rx="10" ry="6" fill="#FFD600" transform="rotate(-10 88 112)"/>
+        <ellipse cx="112" cy="112" rx="10" ry="6" fill="#FFD600" transform="rotate(10 112 112)"/>
+        <!-- Crest/Fin -->
+        <path d="M100 78 L94 100 L106 100 Z" fill="#E53935"/>
+        <path d="M100 80 L96 98 L104 98 Z" fill="#FFD600"/>
+        <!-- Arms -->
+        <rect x="55" y="160" width="18" height="50" rx="9" fill="#E53935" transform="rotate(-15 64 185)"/>
+        <rect x="127" y="160" width="18" height="50" rx="9" fill="#E53935" transform="rotate(15 136 185)"/>
+        <!-- Hands -->
+        <circle cx="50" cy="155" r="10" fill="#B0BEC5"/>
+        <circle cx="150" cy="155" r="10" fill="#B0BEC5"/>
+        <!-- Legs -->
+        <rect x="78" y="248" width="16" height="28" rx="8" fill="#E53935"/>
+        <rect x="106" y="248" width="16" height="28" rx="8" fill="#E53935"/>
+        <!-- Feet -->
+        <ellipse cx="86" cy="276" rx="14" ry="6" fill="#B0BEC5"/>
+        <ellipse cx="114" cy="276" rx="14" ry="6" fill="#B0BEC5"/>
+      </svg>
+      <p class="text-sm mt-2" style="color:var(--text-muted);">This is Ultraman! From the Land of Light ✨</p>
+    </div>
+
+    <!-- ★ Ultraman VS Kaiju Battle Animation ★ -->
+    <div class="info-card text-center mb-6" style="border:2px solid var(--primary);overflow:hidden;">
+      <p class="text-sm font-bold mb-2" style="color:var(--primary);">⚔️ Ultraman VS Kaiju — Spacium Beam! ⚔️</p>
+      <svg class="battle-svg" viewBox="0 0 500 220" width="100%" style="max-width:500px;display:block;margin:0 auto;">
+        <!-- Sky background -->
+        <defs>
+          <linearGradient id="sky-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" style="stop-color:#0D1B2A"/>
+            <stop offset="100%" style="stop-color:#16213E"/>
+          </linearGradient>
+          <radialGradient id="beam-grad" cx="100%" cy="50%" r="100%">
+            <stop offset="0%" style="stop-color:#FFFFFF;stop-opacity:1"/>
+            <stop offset="30%" style="stop-color:#FFD600;stop-opacity:0.9"/>
+            <stop offset="70%" style="stop-color:#1E88E5;stop-opacity:0.6"/>
+            <stop offset="100%" style="stop-color:#1E88E5;stop-opacity:0"/>
+          </radialGradient>
+          <filter id="beam-glow">
+            <feGaussianBlur stdDeviation="4" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <filter id="explosion-glow">
+            <feGaussianBlur stdDeviation="6" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <rect width="500" height="220" fill="url(#sky-grad)" rx="12"/>
+        <!-- Stars -->
+        <circle cx="30" cy="25" r="1.5" fill="white" opacity="0.6"><animate attributeName="opacity" values="0.3;1;0.3" dur="2s" repeatCount="indefinite"/></circle>
+        <circle cx="120" cy="15" r="1" fill="white" opacity="0.5"><animate attributeName="opacity" values="0.5;1;0.5" dur="1.5s" repeatCount="indefinite"/></circle>
+        <circle cx="250" cy="30" r="1.2" fill="white" opacity="0.7"><animate attributeName="opacity" values="0.3;0.9;0.3" dur="2.5s" repeatCount="indefinite"/></circle>
+        <circle cx="380" cy="20" r="1" fill="white" opacity="0.5"><animate attributeName="opacity" values="0.4;1;0.4" dur="1.8s" repeatCount="indefinite"/></circle>
+        <circle cx="450" cy="35" r="1.3" fill="white" opacity="0.6"><animate attributeName="opacity" values="0.3;0.8;0.3" dur="2.2s" repeatCount="indefinite"/></circle>
+        <!-- Ground -->
+        <rect x="0" y="190" width="500" height="30" fill="#1A1A2E" rx="0"/>
+        <path d="M0 190 Q50 185 100 190 Q150 195 200 190 Q250 185 300 190 Q350 195 400 190 Q450 185 500 190" stroke="#2A2A3E" stroke-width="2" fill="none"/>
+
+        <!-- ===== KAIJU (LEFT side) ===== -->
+        <g class="kaiju-group" transform="translate(10, 60) scale(0.85)">
+          <!-- Body -->
+          <ellipse cx="55" cy="90" rx="45" ry="55" fill="#4A148C"/>
+          <!-- Belly pattern -->
+          <ellipse cx="55" cy="95" rx="30" ry="35" fill="#6A1B9A" opacity="0.5"/>
+          <path d="M30 70 Q55 60 80 70" stroke="#7B1FA2" stroke-width="2" fill="none"/>
+          <path d="M25 85 Q55 75 85 85" stroke="#7B1FA2" stroke-width="2" fill="none"/>
+          <path d="M28 100 Q55 90 82 100" stroke="#7B1FA2" stroke-width="2" fill="none"/>
+          <!-- Head -->
+          <ellipse cx="55" cy="35" rx="30" ry="28" fill="#4A148C"/>
+          <!-- Horns -->
+          <path d="M30 20 L20 -5 L40 15 Z" fill="#7B1FA2"/>
+          <path d="M80 20 L90 -5 L70 15 Z" fill="#7B1FA2"/>
+          <!-- Eyes (angry) -->
+          <ellipse cx="42" cy="32" rx="7" ry="5" fill="#FF1744"/>
+          <ellipse cx="68" cy="32" rx="7" ry="5" fill="#FF1744"/>
+          <ellipse cx="42" cy="32" rx="4" ry="3" fill="#FFD600"/>
+          <ellipse cx="68" cy="32" rx="4" ry="3" fill="#FFD600"/>
+          <!-- Mouth with teeth -->
+          <path d="M35 45 Q55 55 75 45" stroke="#B71C1C" stroke-width="3" fill="#1A1A2E"/>
+          <polygon points="40,45 43,50 46,45" fill="white"/>
+          <polygon points="55,48 58,53 61,48" fill="white"/>
+          <polygon points="68,45 71,50 74,45" fill="white"/>
+          <!-- Arms/claws -->
+          <rect x="0" y="65" width="18" height="40" rx="9" fill="#4A148C" transform="rotate(-20 9 85)"/>
+          <rect x="92" y="65" width="18" height="40" rx="9" fill="#4A148C" transform="rotate(20 101 85)"/>
+          <!-- Claws -->
+          <path d="M0 100 L-5 108 L3 104 Z" fill="#7B1FA2"/>
+          <path d="M5 102 L2 110 L8 105 Z" fill="#7B1FA2"/>
+          <path d="M110 100 L115 108 L107 104 Z" fill="#7B1FA2"/>
+          <path d="M105 102 L108 110 L102 105 Z" fill="#7B1FA2"/>
+          <!-- Tail -->
+          <path d="M55 140 Q70 160 90 155 Q110 150 120 165" stroke="#4A148C" stroke-width="12" fill="none" stroke-linecap="round"/>
+          <!-- Legs -->
+          <rect x="28" y="138" width="16" height="25" rx="8" fill="#4A148C"/>
+          <rect x="62" y="138" width="16" height="25" rx="8" fill="#4A148C"/>
+          <ellipse cx="36" cy="163" rx="14" ry="5" fill="#7B1FA2"/>
+          <ellipse cx="70" cy="163" rx="14" ry="5" fill="#7B1FA2"/>
+        </g>
+
+        <!-- ===== SPACIUM BEAM (right-to-left: from Ultraman on right toward Kaiju on left) ===== -->
+        <g filter="url(#beam-glow)">
+          <!-- Outer glow — starts from right side near Ultraman's hands, extends LEFT to Kaiju -->
+          <rect class="beam-line" x="55" y="103" width="310" height="14" rx="7" fill="url(#beam-grad)" opacity="0.6" style="animation-delay:0s;transform-origin:365px 110px;"/>
+          <!-- Inner bright core -->
+          <rect class="beam-line" x="55" y="107" width="310" height="6" rx="3" fill="white" opacity="0.9" style="animation-delay:0s;transform-origin:365px 110px;"/>
+        </g>
+
+        <!-- ===== ULTRAMAN (RIGHT side) ===== -->
+        <g transform="translate(340, 30) scale(0.55)">
+          <!-- Body -->
+          <ellipse cx="100" cy="200" rx="38" ry="52" fill="#E53935"/>
+          <path d="M76 175 L100 160 L124 175 L100 195 Z" fill="#1E88E5" opacity="0.9"/>
+          <!-- Timer with blink animation -->
+          <circle class="timer-blink" cx="100" cy="180" r="8" stroke="#FFC107" stroke-width="2">
+            <animate attributeName="opacity" values="1;0.3;1" dur="1s" repeatCount="indefinite"/>
+          </circle>
+          <!-- Head -->
+          <ellipse cx="100" cy="115" rx="28" ry="33" fill="#E53935"/>
+          <ellipse cx="100" cy="120" rx="22" ry="24" fill="#B0BEC5"/>
+          <!-- Eyes -->
+          <ellipse cx="88" cy="112" rx="9" ry="5" fill="#FFD600" transform="rotate(-10 88 112)"/>
+          <ellipse cx="112" cy="112" rx="9" ry="5" fill="#FFD600" transform="rotate(10 112 112)"/>
+          <!-- Crest -->
+          <path d="M100 78 L93 100 L107 100 Z" fill="#E53935"/>
+          <path d="M100 80 L95 98 L105 98 Z" fill="#FFD600"/>
+          <!-- Arms — animated to cross for beam -->
+          <rect class="ultra-left-arm" x="55" y="155" width="18" height="55" rx="9" fill="#E53935"/>
+          <rect class="ultra-right-arm" x="127" y="155" width="18" height="55" rx="9" fill="#E53935"/>
+          <!-- Hands -->
+          <circle cx="64" cy="155" r="10" fill="#B0BEC5"/>
+          <circle cx="136" cy="155" r="10" fill="#B0BEC5"/>
+          <!-- Legs -->
+          <rect x="78" y="248" width="16" height="28" rx="8" fill="#E53935"/>
+          <rect x="106" y="248" width="16" height="28" rx="8" fill="#E53935"/>
+          <ellipse cx="86" cy="276" rx="14" ry="6" fill="#B0BEC5"/>
+          <ellipse cx="114" cy="276" rx="14" ry="6" fill="#B0BEC5"/>
+        </g>
+
+        <!-- ===== EXPLOSION on Kaiju (left side) ===== -->
+        <g filter="url(#explosion-glow)">
+          <circle class="explosion-ring" cx="55" cy="120" r="5" fill="none" stroke="#FF9800" stroke-width="3"/>
+          <circle class="explosion-ring" cx="55" cy="120" r="5" fill="none" stroke="#FFD600" stroke-width="2" style="animation-delay:0.1s;"/>
+        </g>
+      </svg>
+      <p class="text-sm mt-2" style="color:var(--text-muted);">Ultraman uses the Spacium Beam to defeat Kaiju! 💥✨</p>
+    </div>
+
+    <!-- Fun Fact Cards -->
+    <div class="grid grid-cols-1 gap-4 mb-6">
+      <div class="info-card flex items-start gap-4">
+        <div class="text-3xl flex-shrink-0">🌟</div>
+        <div>
+          <h4 class="font-bold" style="color:var(--accent);">Born from Light</h4>
+          <p style="color:var(--text-muted);">Ultraman comes from Nebula M78 — a place made of pure light energy! That's why he glows! ✨</p>
+        </div>
+      </div>
+      <div class="info-card flex items-start gap-4">
+        <div class="text-3xl flex-shrink-0">⏱️</div>
+        <div>
+          <h4 class="font-bold" style="color:var(--accent);">3-Minute Rule</h4>
+          <p style="color:var(--text-muted);">Ultraman can only fight on Earth for 3 minutes! His color timer blinks red when time is running out! ⏰</p>
+        </div>
+      </div>
+      <div class="info-card flex items-start gap-4">
+        <div class="text-3xl flex-shrink-0">🤝</div>
+        <div>
+          <h4 class="font-bold" style="color:var(--accent);">Human Partner</h4>
+          <p style="color:var(--text-muted);">Ultraman joins with a brave human! Together they protect the world from giant monsters called Kaiju! 👫</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Discussion -->
+    <div class="discuss-bubble">
+      <p class="font-bold" style="color:var(--secondary);">💬 Talk to a friend:</p>
+      <p>"If you could only be a hero for 3 minutes, what would you do first?"</p>
+    </div>
+
+    <div class="text-center">
+      <button class="btn-complete" onclick="completeStep(2)">I Met Ultraman! 👀</button>
+    </div>
+  </div>
+</section>
+
+<div class="step-connector"></div>
+
+<!-- ==================== STEP 3: GEAR UP ==================== -->
+<section id="step3" class="step-section" style="background: linear-gradient(180deg, #16213E 0%, #0F3460 100%);">
+  <div class="max-w-2xl mx-auto">
+    <div class="step-header">
+      <div class="step-badge" id="badge3">3</div>
+      <div>
+        <h2 class="step-title">🎒 Gear Up</h2>
+        <p class="step-subtitle">Get ready for the mission!</p>
+      </div>
+    </div>
+
+    <div class="info-card mb-6 text-center">
+      <p class="text-lg font-bold mb-2" style="color:var(--accent);">Before we begin, check your gear! 🎒</p>
+      <p style="color:var(--text-muted);">Tap each item when you're ready!</p>
+      <div class="mt-2 text-sm font-bold" style="color:var(--success);" id="gear-status">0/4 Ready!</div>
+    </div>
+
+    <div class="grid grid-cols-1 gap-3 mb-6" id="gear-checklist">
+      <div class="check-item" onclick="toggleGear(this)">
+        <div class="check-box">✓</div>
+        <span>👟 Walking Shoes — Ready to move!</span>
+      </div>
+      <div class="check-item" onclick="toggleGear(this)">
+        <div class="check-box">✓</div>
+        <span>🧠 Curious Brain — Ready to learn!</span>
+      </div>
+      <div class="check-item" onclick="toggleGear(this)">
+        <div class="check-box">✓</div>
+        <span>🔦 Ultra Flashlight — To find hidden clues!</span>
+      </div>
+      <div class="check-item" onclick="toggleGear(this)">
+        <div class="check-box">✓</div>
+        <span>🛡️ Brave Heart — Like a true Ultra Hero!</span>
+      </div>
+    </div>
+
+    <div class="text-center">
+      <button class="btn-complete" id="btn-step3" onclick="completeStep(3)" disabled>I'm Ready! 🎒</button>
+    </div>
+  </div>
+</section>
+
+<div class="step-connector"></div>
+
+<!-- ==================== STEP 4: CHALLENGE ==================== -->
+<section id="step4" class="step-section" style="background: linear-gradient(180deg, #0F3460 0%, #1A1A2E 100%);">
+  <div class="max-w-2xl mx-auto">
+    <div class="step-header">
+      <div class="step-badge" id="badge4">4</div>
+      <div>
+        <h2 class="step-title">⚡ Challenge Time</h2>
+        <p class="step-subtitle">Two Ultra Missions await!</p>
+      </div>
+    </div>
+
+    <!-- Theme Blueprint SVG -->
+    <div class="info-card mb-6 text-center">
+      <h3 class="font-bold text-lg mb-3" style="color:var(--accent);">🗺️ Ultra Timeline Map</h3>
+      <svg viewBox="0 0 700 180" width="100%" style="max-width:700px;" class="mx-auto">
+        <!-- Background -->
+        <rect width="700" height="180" rx="12" fill="#1B2838"/>
+        <!-- Timeline line -->
+        <line x1="50" y1="90" x2="650" y2="90" stroke="#FFD600" stroke-width="3" stroke-dasharray="8,4"/>
+        <!-- Era markers -->
+        <circle cx="100" cy="90" r="18" fill="#E53935" stroke="#FFD600" stroke-width="2"/>
+        <text x="100" y="95" text-anchor="middle" fill="white" font-size="11" font-weight="bold">1966</text>
+        <text x="100" y="130" text-anchor="middle" fill="#90A4AE" font-size="10">First</text>
+        <text x="100" y="142" text-anchor="middle" fill="#90A4AE" font-size="10">Ultraman</text>
+
+        <circle cx="230" cy="90" r="18" fill="#1E88E5" stroke="#FFD600" stroke-width="2"/>
+        <text x="230" y="95" text-anchor="middle" fill="white" font-size="11" font-weight="bold">1971</text>
+        <text x="230" y="130" text-anchor="middle" fill="#90A4AE" font-size="10">Return of</text>
+        <text x="230" y="142" text-anchor="middle" fill="#90A4AE" font-size="10">Ultraman</text>
+
+        <circle cx="360" cy="90" r="18" fill="#4CAF50" stroke="#FFD600" stroke-width="2"/>
+        <text x="360" y="95" text-anchor="middle" fill="white" font-size="11" font-weight="bold">1996</text>
+        <text x="360" y="130" text-anchor="middle" fill="#90A4AE" font-size="10">Ultraman</text>
+        <text x="360" y="142" text-anchor="middle" fill="#90A4AE" font-size="10">Tiga</text>
+
+        <circle cx="490" cy="90" r="18" fill="#FF9800" stroke="#FFD600" stroke-width="2"/>
+        <text x="490" y="95" text-anchor="middle" fill="white" font-size="11" font-weight="bold">2018</text>
+        <text x="490" y="130" text-anchor="middle" fill="#90A4AE" font-size="10">Ultraman</text>
+        <text x="490" y="142" text-anchor="middle" fill="#90A4AE" font-size="10">R/B</text>
+
+        <circle cx="600" cy="90" r="18" fill="#9C27B0" stroke="#FFD600" stroke-width="2"/>
+        <text x="600" y="95" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Now</text>
+        <text x="600" y="130" text-anchor="middle" fill="#90A4AE" font-size="10">New</text>
+        <text x="600" y="142" text-anchor="middle" fill="#90A4AE" font-size="10">Era!</text>
+
+        <!-- Arrow -->
+        <polygon points="645,90 655,84 655,96" fill="#FFD600"/>
+        <!-- Title -->
+        <text x="350" y="28" text-anchor="middle" fill="#FFD600" font-size="14" font-weight="bold" font-family="Fredoka One, sans-serif">Ultra Heroes Through Time</text>
+        <!-- Dotted annotation zones -->
+        <rect x="70" y="55" width="60" height="70" rx="8" fill="none" stroke="#FFD600" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.5"/>
+        <rect x="200" y="55" width="60" height="70" rx="8" fill="none" stroke="#FFD600" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.5"/>
+        <rect x="330" y="55" width="60" height="70" rx="8" fill="none" stroke="#FFD600" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.5"/>
+        <rect x="460" y="55" width="60" height="70" rx="8" fill="none" stroke="#FFD600" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.5"/>
+        <rect x="570" y="55" width="60" height="70" rx="8" fill="none" stroke="#FFD600" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.5"/>
+      </svg>
+    </div>
+
+    <!-- ===== GAME 1: THE SORTER — Hero vs. Kaiju (Tap Mode) ===== -->
+    <div class="info-card mb-6" id="game1-container">
+      <h3 class="font-bold text-lg mb-2" style="color:var(--primary);">🎮 Mission 1: Hero or Kaiju?</h3>
+      <p class="text-sm mb-3" style="color:var(--text-muted);">Tap a card, then tap the right zone! Are they a Light Hero 🌟 or a Dark Kaiju 👹?</p>
+
+      <div class="flex flex-col gap-3 mb-4">
+        <!-- Light Hero Zone -->
+        <div>
+          <p class="text-sm font-bold mb-1" style="color:var(--success);">🌟 Light Heroes</p>
+          <div class="sorter-zone" id="sorter-light" style="background:rgba(76,175,80,0.1);border:2px dashed var(--success);min-height:60px;" onclick="dropSelected('light')">
+          </div>
+        </div>
+        <!-- Dark Kaiju Zone -->
+        <div>
+          <p class="text-sm font-bold mb-1" style="color:var(--primary);">👹 Dark Kaiju</p>
+          <div class="sorter-zone" id="sorter-dark" style="background:rgba(229,57,53,0.1);border:2px dashed var(--primary);min-height:60px;" onclick="dropSelected('dark')">
+          </div>
+        </div>
+      </div>
+
+      <!-- Items to sort (tap to select, tap zone to drop) -->
+      <p class="text-xs mb-2 text-center" id="sorter-hint" style="color:var(--accent);">👆 Tap a card below to select it!</p>
+      <div class="flex flex-wrap gap-2 justify-center" id="sorter-items">
+      </div>
+      <div class="text-center mt-3">
+        <span class="text-sm font-bold" id="sorter-score" style="color:var(--accent);">0/6 Sorted</span>
+      </div>
+    </div>
+
+    <!-- ===== GAME 2: THE CHRONOS — Timeline Order (Tap Mode) ===== -->
+    <div class="info-card mb-6" id="game2-container">
+      <h3 class="font-bold text-lg mb-2" style="color:var(--secondary);">🎮 Mission 2: Ultra Timeline</h3>
+      <p class="text-sm mb-3" style="color:var(--text-muted);">Put these Ultra events in order! Tap ⬆️⬇️ to move items — oldest at top, newest at bottom! 📅</p>
+      <div class="text-sm font-bold mb-2" style="color:var(--accent);" id="chronos-status">Tap arrows to reorder!</div>
+      <div class="flex flex-col gap-2" id="chronos-list">
+      </div>
+      <div class="text-center mt-3">
+        <button class="btn-complete" style="font-size:1rem;padding:10px 24px;" onclick="checkChronos()">Check Order ✅</button>
+        <span class="ml-3 text-sm font-bold" id="chronos-result" style="color:var(--accent);"></span>
+      </div>
+    </div>
+
+    <div class="text-center">
+      <button class="btn-complete" id="btn-step4" onclick="completeStep(4)">Challenges Complete! ⚡</button>
+    </div>
+  </div>
+</section>
+
+<div class="step-connector"></div>
+
+<!-- ==================== STEP 5: ACTIVITY GAMES ==================== -->
+<section id="step5" class="step-section" style="background: linear-gradient(180deg, #1A1A2E 0%, #0D1B2A 100%);">
+  <div class="max-w-2xl mx-auto">
+    <div class="step-header">
+      <div class="step-badge" id="badge5">5</div>
+      <div>
+        <h2 class="step-title">🏃 Activity Games</h2>
+        <p class="step-subtitle">Move like an Ultra Hero!</p>
+      </div>
+    </div>
+
+    <div class="info-card mb-4 text-center">
+      <p class="font-bold" style="color:var(--accent);">Complete all 3 activities! <span id="act-progress" style="color:var(--success);">0/3 Done</span></p>
+    </div>
+
+    <div class="grid grid-cols-1 gap-3 mb-6">
+      <div class="activity-card" onclick="toggleActivity(this, 1)">
+        <div class="act-icon">🦘</div>
+        <div>
+          <p class="font-bold" style="color:var(--accent);">Ultra Jump Challenge</p>
+          <p class="text-sm" style="color:var(--text-muted);">Jump as HIGH as you can 5 times — like Ultraman leaping into battle! Count out loud!</p>
+        </div>
+      </div>
+      <div class="activity-card" onclick="toggleActivity(this, 2)">
+        <div class="act-icon">⚡</div>
+        <div>
+          <p class="font-bold" style="color:var(--accent);">Spacium Beam Balance</p>
+          <p class="text-sm" style="color:var(--text-muted);">Stand on one foot like Ultraman's beam pose! Hold for 10 seconds. Now switch feet!</p>
+        </div>
+      </div>
+      <div class="activity-card" onclick="toggleActivity(this, 3)">
+        <div class="act-icon">🔍</div>
+        <div>
+          <p class="font-bold" style="color:var(--accent);">Kaiju Scavenger Hunt</p>
+          <p class="text-sm" style="color:var(--text-muted);">Find 3 things in the room that are the color RED — like Ultraman's suit! Go!</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center">
+      <button class="btn-complete" id="btn-step5" onclick="completeStep(5)" disabled>All Activities Done! 🏃</button>
+    </div>
+  </div>
+</section>
+
+<div class="step-connector"></div>
+
+<!-- ==================== STEP 6: THE BIG IDEA ==================== -->
+<section id="step6" class="step-section" style="background: linear-gradient(180deg, #0D1B2A 0%, #16213E 100%);">
+  <div class="max-w-2xl mx-auto">
+    <div class="step-header">
+      <div class="step-badge" id="badge6">6</div>
+      <div>
+        <h2 class="step-title">🧠 The Big Idea</h2>
+        <p class="step-subtitle">What makes a true hero?</p>
+      </div>
+    </div>
+
+    <!-- Concept Cards -->
+    <div class="grid grid-cols-1 gap-4 mb-6">
+      <div class="info-card" style="border-left:4px solid var(--primary);">
+        <h4 class="font-bold mb-2" style="color:var(--primary);">💡 Light Needs Courage</h4>
+        <p style="color:var(--text-muted);">Ultraman has amazing powers, but his real strength comes from being brave. A hero is someone who helps others even when scared!</p>
+        <div class="text-3xl mt-2">💪❤️</div>
+      </div>
+      <div class="info-card" style="border-left:4px solid var(--secondary);">
+        <h4 class="font-bold mb-2" style="color:var(--secondary);">🤝 Heroes Work Together</h4>
+        <p style="color:var(--text-muted);">No Ultra Hero fights alone! Ultraman teams up with humans and other heroes. Working together makes everyone stronger!</p>
+        <div class="text-3xl mt-2">👥🛡️</div>
+      </div>
+      <div class="info-card" style="border-left:4px solid var(--accent);">
+        <h4 class="font-bold mb-2" style="color:var(--accent);">⏰ Every Moment Counts</h4>
+        <p style="color:var(--text-muted);">Ultraman only has 3 minutes! That teaches us to use our time wisely and do our best in every moment!</p>
+        <div class="text-3xl mt-2">⏱️✨</div>
+      </div>
+    </div>
+
+    <!-- Algorithm Flowchart SVG -->
+    <div class="info-card mb-6 text-center">
+      <h4 class="font-bold mb-3" style="color:var(--accent);">🔄 The Ultra Hero Algorithm</h4>
+      <svg viewBox="0 0 500 320" width="100%" style="max-width:500px;" class="mx-auto">
+        <rect width="500" height="320" rx="12" fill="#1B2838"/>
+        <!-- Start -->
+        <rect x="175" y="10" width="150" height="40" rx="20" fill="#4CAF50"/>
+        <text x="250" y="36" text-anchor="middle" fill="white" font-size="13" font-weight="bold" font-family="Fredoka One, sans-serif">SEE DANGER</text>
+        <!-- Arrow -->
+        <line x1="250" y1="50" x2="250" y2="70" stroke="#FFD600" stroke-width="2"/>
+        <polygon points="245,68 255,68 250,75" fill="#FFD600"/>
+        <!-- Step 2 -->
+        <rect x="150" y="75" width="200" height="40" rx="8" fill="#1E88E5"/>
+        <text x="250" y="100" text-anchor="middle" fill="white" font-size="12" font-weight="bold">BE BRAVE & STEP UP</text>
+        <!-- Arrow -->
+        <line x1="250" y1="115" x2="250" y2="135" stroke="#FFD600" stroke-width="2"/>
+        <polygon points="245,133 255,133 250,140" fill="#FFD600"/>
+        <!-- Step 3 -->
+        <rect x="150" y="140" width="200" height="40" rx="8" fill="#E53935"/>
+        <text x="250" y="165" text-anchor="middle" fill="white" font-size="12" font-weight="bold">FIGHT FOR OTHERS</text>
+        <!-- Arrow -->
+        <line x1="250" y1="180" x2="250" y2="200" stroke="#FFD600" stroke-width="2"/>
+        <polygon points="245,198 255,198 250,205" fill="#FFD600"/>
+        <!-- Step 4 - Diamond -->
+        <polygon points="250,205 320,240 250,275 180,240" fill="#FF9800"/>
+        <text x="250" y="244" text-anchor="middle" fill="white" font-size="11" font-weight="bold">SAFE?</text>
+        <!-- Yes arrow -->
+        <line x1="320" y1="240" x2="380" y2="240" stroke="#4CAF50" stroke-width="2"/>
+        <text x="350" y="235" fill="#4CAF50" font-size="10" font-weight="bold">YES</text>
+        <rect x="380" y="220" width="100" height="40" rx="20" fill="#4CAF50"/>
+        <text x="430" y="245" text-anchor="middle" fill="white" font-size="11" font-weight="bold" font-family="Fredoka One, sans-serif">VICTORY!</text>
+        <!-- No arrow -->
+        <line x1="250" y1="275" x2="250" y2="300" stroke="#E53935" stroke-width="2"/>
+        <text x="265" y="290" fill="#E53935" font-size="10" font-weight="bold">NO</text>
+        <path d="M250,300 L250,305 L120,305 L120,95 L150,95" stroke="#FFD600" stroke-width="2" fill="none" stroke-dasharray="5,3"/>
+        <polygon points="148,90 148,100 155,95" fill="#FFD600"/>
+        <text x="180" y="298" fill="#FFD600" font-size="10" font-weight="bold">TRY AGAIN!</text>
+      </svg>
+    </div>
+
+    <div class="text-center">
+      <button class="btn-complete" onclick="completeStep(6)">I Understand! 🧠</button>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== REWARD SECTION ==================== -->
+<section id="reward-section" class="step-section" style="background: linear-gradient(180deg, #16213E 0%, #0D1B2A 100%);display:none;">
+  <div class="max-w-2xl mx-auto text-center">
+    <!-- Celebration Header -->
+    <div id="celebration-header">
+      <div class="text-5xl mb-4 float-anim">🎉🌟🏆</div>
+      <h2 class="text-3xl font-bold mb-2" style="font-family:'Fredoka One';color:var(--accent);text-shadow:0 0 20px rgba(255,214,0,0.5);">
+        LEVEL UP!
+      </h2>
+    </div>
+
+    <!-- Badge Card -->
+    <div class="info-card mx-auto mb-6" style="max-width:400px;border:3px solid var(--gold);">
+      <img src="magikidlogo.png" alt="Magikid" class="mx-auto mb-3" style="height:50px;">
+      <div class="mb-3">
+        <svg viewBox="0 0 120 120" width="100" height="100" class="mx-auto float-anim">
+          <!-- Shield badge -->
+          <path d="M60 10 L105 35 L100 85 L60 110 L20 85 L15 35 Z" fill="var(--primary)" stroke="var(--gold)" stroke-width="3"/>
+          <!-- Star -->
+          <polygon points="60,30 68,50 90,50 72,62 78,82 60,70 42,82 48,62 30,50 52,50" fill="var(--gold)"/>
+          <!-- Ultra symbol -->
+          <circle cx="60" cy="55" r="8" fill="var(--accent)" opacity="0.8"/>
+        </svg>
+      </div>
+      <h3 class="text-xl font-bold mb-1" style="color:var(--gold);font-family:'Fredoka One';">Ultra Explorer Badge</h3>
+      <p class="text-sm" style="color:var(--text-muted);">Official Magikid Cyber Suit Warriors Rookie!</p>
+    </div>
+
+    <!-- Sound Button -->
+    <div class="mb-6">
+      <button onclick="playSound('ultra')" style="background:var(--bg-card2);border:2px solid var(--accent);border-radius:12px;padding:12px 24px;color:var(--accent);font-weight:700;cursor:pointer;min-height:48px;font-size:1rem;">
+        🔊 Hear Ultra Sparkle Sound!
+      </button>
+    </div>
+
+    <!-- What You Learned -->
+    <div class="info-card mx-auto mb-6 text-left" style="max-width:450px;">
+      <h4 class="font-bold mb-3 text-center" style="color:var(--accent);">📚 What You Learned</h4>
+      <ul class="space-y-2">
+        <li class="flex items-start gap-2"><span style="color:var(--success);">✅</span> <span>Ultraman comes from the Land of Light in Nebula M78</span></li>
+        <li class="flex items-start gap-2"><span style="color:var(--success);">✅</span> <span>Heroes only have 3 minutes on Earth — every moment counts!</span></li>
+        <li class="flex items-start gap-2"><span style="color:var(--success);">✅</span> <span>Being brave and helping others makes you a real hero</span></li>
+        <li class="flex items-start gap-2"><span style="color:var(--success);">✅</span> <span>Ultra Heroes always work together with their human partners</span></li>
+      </ul>
+    </div>
+
+    <!-- Exit Celebration Button -->
+    <button class="btn-complete" onclick="showConfetti()" style="background:linear-gradient(135deg, var(--accent), #FF9800);box-shadow:0 4px 16px rgba(255,214,0,0.4);font-size:1.2rem;">
+      🎊 CELEBRATE! 🎊
+    </button>
+
+    <!-- Footer -->
+    <div class="mt-8 mb-4">
+      <img src="magikidlogo.png" alt="Magikid" class="mx-auto mb-2" style="height:36px;opacity:0.7;">
+      <p class="text-xs" style="color:var(--text-muted);">Magikid AI Robotics Lab</p>
+      <p class="text-xs" style="color:var(--text-muted);">Empowering Young Minds Through Robotics</p>
+    </div>
+  </div>
+</section>
+
+<script>
+// ===== STATE =====
+const state = {
+  completedSteps: new Set(),
+  gearChecked: 0,
+  activityChecked: new Set(),
+  sorterCorrect: 0,
+  sorterTotal: 6,
+  chronosCorrect: false,
+  selectedSorterItem: null, // for tap-to-sort
+};
+
+const stepNames = ['The Mystery', 'Meet Ultraman', 'Gear Up', 'Challenge', 'Activity Games', 'The Big Idea'];
+
+// ===== INIT =====
+function init() {
+  // Build progress dots
+  const container = document.getElementById('progress-steps');
+  for (let i = 1; i <= 6; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'step-dot';
+    dot.id = 'dot' + i;
+    dot.textContent = i;
+    dot.onclick = () => {
+      const sec = document.getElementById('step' + i);
+      if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+    };
+    container.appendChild(dot);
+  }
+
+  // Build Sorter Game
+  buildSorterGame();
+
+  // Build Chronos Game
+  buildChronosGame();
+
+  // Scroll tracking
+  setupScrollTracking();
+}
+
+// ===== PROGRESS =====
+function updateProgress() {
+  const count = state.completedSteps.size;
+  document.getElementById('progress-text').textContent = count + '/6 Steps';
+  for (let i = 1; i <= 6; i++) {
+    const dot = document.getElementById('dot' + i);
+    const badge = document.getElementById('badge' + i);
+    if (state.completedSteps.has(i)) {
+      dot.classList.add('completed');
+      dot.textContent = '✓';
+      if (badge) { badge.classList.add('completed'); badge.textContent = '✓'; }
+    } else {
+      dot.classList.remove('completed');
+      dot.textContent = i;
+      if (badge) { badge.classList.remove('completed'); badge.textContent = i; }
+    }
+  }
+  // Show reward when all 6 done
+  if (count === 6) {
+    document.getElementById('reward-section').style.display = 'block';
+  }
+}
+
+function completeStep(n) {
+  state.completedSteps.add(n);
+  updateProgress();
+  // Scroll to next step or reward
+  if (n < 6) {
+    const next = document.getElementById('step' + (n + 1));
+    if (next) setTimeout(() => next.scrollIntoView({ behavior: 'smooth' }), 300);
+  } else {
+    const reward = document.getElementById('reward-section');
+    if (reward) setTimeout(() => { reward.style.display = 'block'; reward.scrollIntoView({ behavior: 'smooth' }); }, 300);
+  }
+  playSound('step');
+}
+
+// ===== SCROLL TRACKING =====
+function setupScrollTracking() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const stepNum = parseInt(e.target.id.replace('step', ''));
+        document.querySelectorAll('.step-dot').forEach((d, i) => {
+          d.classList.toggle('active', i + 1 === stepNum);
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+  for (let i = 1; i <= 6; i++) {
+    const sec = document.getElementById('step' + i);
+    if (sec) observer.observe(sec);
+  }
+}
+
+// ===== STEP 2: CHARACTER ANIMATION =====
+function animateCharacter() {
+  const svg = document.getElementById('ultra-character');
+  svg.style.transition = 'transform 0.3s';
+  // Wiggle animation
+  svg.style.animation = 'wiggle 0.4s ease 3';
+  setTimeout(() => { svg.style.animation = ''; }, 1200);
+  // Flash the timer light
+  const timer = document.getElementById('timer-light');
+  if (timer) {
+    timer.setAttribute('fill', '#FF1744');
+    setTimeout(() => timer.setAttribute('fill', '#FFD600'), 500);
+  }
+  playSound('beam');
+}
+
+// ===== STEP 3: GEAR CHECKLIST =====
+function toggleGear(el) {
+  el.classList.toggle('checked');
+  state.gearChecked = document.querySelectorAll('#gear-checklist .check-item.checked').length;
+  document.getElementById('gear-status').textContent = state.gearChecked + '/4 Ready!';
+  document.getElementById('btn-step3').disabled = state.gearChecked < 4;
+}
+
+// ===== GAME 1: SORTER (Tap-to-Select, Tap-Zone-to-Drop) =====
+const sorterData = [
+  { id: 's1', text: 'Ultraman', emoji: '🔴', category: 'light' },
+  { id: 's2', text: 'Godzilla', emoji: '🦕', category: 'dark' },
+  { id: 's3', text: 'Ultraseven', emoji: '🔷', category: 'light' },
+  { id: 's4', text: 'Gomora', emoji: '💀', category: 'dark' },
+  { id: 's5', text: 'Tiga', emoji: '🟣', category: 'light' },
+  { id: 's6', text: 'King Joe', emoji: '🤖', category: 'dark' },
+];
+
+function buildSorterGame() {
+  const container = document.getElementById('sorter-items');
+  const shuffled = [...sorterData].sort(() => Math.random() - 0.5);
+  shuffled.forEach(item => {
+    const el = document.createElement('div');
+    el.className = 'sorter-item';
+    el.id = item.id;
+    el.style.background = 'var(--bg-card2)';
+    el.style.border = '2px solid var(--silver)';
+    el.style.touchAction = 'manipulation';
+    el.innerHTML = `<span style="font-size:1.3em;">${item.emoji}</span> ${item.text}`;
+    el.dataset.category = item.category;
+    el.dataset.placed = 'false';
+    // Tap to select
+    el.addEventListener('click', function(e) {
+      e.preventDefault();
+      if (el.dataset.placed === 'true') return;
+      // Deselect previous
+      document.querySelectorAll('.sorter-item.selected').forEach(s => {
+        s.classList.remove('selected');
+        s.style.border = '2px solid var(--silver)';
+        s.style.boxShadow = '';
+      });
+      // Select this one
+      el.classList.add('selected');
+      el.style.border = '3px solid var(--accent)';
+      el.style.boxShadow = '0 0 16px rgba(255,214,0,0.5)';
+      state.selectedSorterItem = item.id;
+      document.getElementById('sorter-hint').textContent = '✅ Now tap a zone above!';
+      document.getElementById('sorter-hint').style.color = 'var(--accent)';
+    });
+    container.appendChild(el);
+  });
+}
+
+function dropSelected(zone) {
+  if (!state.selectedSorterItem) {
+    document.getElementById('sorter-hint').textContent = '👆 Tap a card first, then tap a zone!';
+    document.getElementById('sorter-hint').style.color = 'var(--primary)';
+    return;
+  }
+  const itemId = state.selectedSorterItem;
+  const item = document.getElementById(itemId);
+  const itemData = sorterData.find(d => d.id === itemId);
+  if (!item || !itemData || item.dataset.placed === 'true') return;
+
+  const zoneEl = zone === 'light' ? document.getElementById('sorter-light') : document.getElementById('sorter-dark');
+  const isCorrect = itemData.category === zone;
+
+  if (isCorrect) {
+    state.sorterCorrect++;
+    item.dataset.placed = 'true';
+    item.classList.remove('selected');
+    item.style.opacity = '0.35';
+    item.style.border = '2px solid var(--silver)';
+    item.style.boxShadow = '';
+    item.style.pointerEvents = 'none';
+    // Add tag to the zone
+    const tag = document.createElement('div');
+    tag.style.cssText = 'display:inline-flex;align-items:center;gap:4px;padding:6px 12px;border-radius:8px;font-size:0.85rem;font-weight:700;background:' +
+      (zone === 'light' ? 'rgba(76,175,80,0.25)' : 'rgba(229,57,53,0.25)') + ';color:' +
+      (zone === 'light' ? 'var(--success)' : 'var(--primary)') + ';';
+    tag.textContent = itemData.emoji + ' ' + itemData.text + ' ✅';
+    zoneEl.appendChild(tag);
+    playSound('correct');
+    state.selectedSorterItem = null;
+    document.getElementById('sorter-hint').textContent = '🎉 Great pick! Tap the next card!';
+    document.getElementById('sorter-hint').style.color = 'var(--success)';
+  } else {
+    // Wrong — shake
+    item.classList.remove('selected');
+    item.style.animation = 'wiggle 0.3s ease 2';
+    item.style.border = '2px solid var(--primary)';
+    item.style.boxShadow = '';
+    setTimeout(() => { item.style.animation = ''; }, 600);
+    playSound('wrong');
+    state.selectedSorterItem = null;
+    document.getElementById('sorter-hint').textContent = '❌ Not quite! Try another zone!';
+    document.getElementById('sorter-hint').style.color = 'var(--primary)';
+  }
+
+  document.getElementById('sorter-score').textContent = state.sorterCorrect + '/' + state.sorterTotal + ' Sorted';
+  if (state.sorterCorrect >= state.sorterTotal) {
+    document.getElementById('sorter-score').textContent = '🎉 All Sorted! Perfect!';
+    document.getElementById('sorter-hint').textContent = '🏆 Mission Complete!';
+  }
+}
+
+// ===== GAME 2: CHRONOS (Tap Up/Down Arrows to Reorder) =====
+const chronosData = [
+  { id: 'c1', text: 'First Ultraman appears on TV', year: '1966', order: 1 },
+  { id: 'c2', text: 'Ultraseven joins the fight', year: '1967', order: 2 },
+  { id: 'c3', text: 'Ultraman Tiga brings new powers', year: '1996', order: 3 },
+  { id: 'c4', text: 'Ultraman Zero saves the multiverse', year: '2009', order: 4 },
+  { id: 'c5', text: 'New Generation heroes team up', year: '2018+', order: 5 },
+];
+
+function buildChronosGame() {
+  const container = document.getElementById('chronos-list');
+  const shuffled = [...chronosData].sort(() => Math.random() - 0.5);
+  shuffled.forEach(item => {
+    const el = document.createElement('div');
+    el.className = 'chronos-item';
+    el.id = item.id;
+    el.style.touchAction = 'manipulation';
+    el.innerHTML = `
+      <div style="display:flex;flex-direction:column;gap:2px;flex-shrink:0;">
+        <button onclick="moveChronos('${item.id}',-1)" style="width:36px;height:36px;border-radius:8px;border:2px solid var(--accent);background:var(--bg-card2);color:var(--accent);font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;">⬆️</button>
+        <button onclick="moveChronos('${item.id}',1)" style="width:36px;height:36px;border-radius:8px;border:2px solid var(--accent);background:var(--bg-card2);color:var(--accent);font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;">⬇️</button>
+      </div>
+      <div style="flex:1;">
+        <div style="font-size:0.8rem;color:var(--accent);font-weight:800;">${item.year}</div>
+        <div>${item.text}</div>
+      </div>
+    `;
+    container.appendChild(el);
+  });
+}
+
+function moveChronos(itemId, direction) {
+  const container = document.getElementById('chronos-list');
+  const el = document.getElementById(itemId);
+  if (!el) return;
+  const allItems = [...container.children];
+  const idx = allItems.indexOf(el);
+  const newIdx = idx + direction;
+  if (newIdx < 0 || newIdx >= allItems.length) return;
+  if (direction === -1) {
+    container.insertBefore(el, allItems[newIdx]);
+  } else {
+    container.insertBefore(el, allItems[newIdx].nextSibling);
+  }
+  playSound('step');
+}
+
+function checkChronos() {
+  const container = document.getElementById('chronos-list');
+  const items = [...container.children];
+  let correct = 0;
+  items.forEach((el, idx) => {
+    const data = chronosData.find(d => d.id === el.id);
+    el.classList.remove('correct', 'wrong');
+    if (data && data.order === idx + 1) {
+      el.classList.add('correct');
+      correct++;
+    } else {
+      el.classList.add('wrong');
+    }
+  });
+
+  const resultEl = document.getElementById('chronos-result');
+  if (correct === 5) {
+    resultEl.textContent = '🎉 Perfect Timeline!';
+    resultEl.style.color = 'var(--success)';
+    state.chronosCorrect = true;
+    playSound('correct');
+  } else {
+    resultEl.textContent = correct + '/5 Correct — Try again!';
+    resultEl.style.color = 'var(--primary)';
+    playSound('wrong');
+  }
+}
+
+// ===== STEP 5: ACTIVITIES =====
+function toggleActivity(el, num) {
+  if (state.activityChecked.has(num)) return;
+  state.activityChecked.add(num);
+  el.classList.add('done');
+  el.querySelector('.act-icon').style.background = 'var(--success)';
+  // Add check
+  const check = document.createElement('span');
+  check.style.cssText = 'color:var(--success);font-size:1.5rem;margin-left:auto;';
+  check.textContent = '✅';
+  el.appendChild(check);
+  playSound('correct');
+
+  document.getElementById('act-progress').textContent = state.activityChecked.size + '/3 Done';
+  document.getElementById('btn-step5').disabled = state.activityChecked.size < 3;
+  if (state.activityChecked.size >= 3) {
+    document.getElementById('btn-step5').disabled = false;
+  }
+}
+
+// ===== SOUNDS =====
+let audioCtx = null;
+function getAudioCtx() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  return audioCtx;
+}
+
+function playSound(type) {
+  try {
+    const ctx = getAudioCtx();
+    if (ctx.state === 'suspended') ctx.resume();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    gain.gain.value = 0.15;
+
+    switch (type) {
+      case 'step':
+        osc.frequency.value = 523;
+        osc.type = 'sine';
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.3);
+        osc.start(); osc.stop(ctx.currentTime + 0.3);
+        break;
+      case 'correct':
+        osc.frequency.value = 659;
+        osc.type = 'sine';
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.4);
+        osc.start(); osc.stop(ctx.currentTime + 0.4);
+        // Second note
+        setTimeout(() => {
+          const o2 = ctx.createOscillator();
+          const g2 = ctx.createGain();
+          o2.connect(g2); g2.connect(ctx.destination);
+          g2.gain.value = 0.15;
+          o2.frequency.value = 880;
+          o2.type = 'sine';
+          g2.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.3);
+          o2.start(); o2.stop(ctx.currentTime + 0.3);
+        }, 150);
+        break;
+      case 'wrong':
+        osc.frequency.value = 200;
+        osc.type = 'square';
+        gain.gain.value = 0.08;
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.3);
+        osc.start(); osc.stop(ctx.currentTime + 0.3);
+        break;
+      case 'beam':
+        osc.frequency.value = 440;
+        osc.type = 'sawtooth';
+        gain.gain.value = 0.1;
+        osc.frequency.exponentialRampToValueAtTime(1200, ctx.currentTime + 0.5);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.6);
+        osc.start(); osc.stop(ctx.currentTime + 0.6);
+        break;
+      case 'ultra':
+        [523, 659, 784, 1047, 1319].forEach((freq, i) => {
+          setTimeout(() => {
+            const o = ctx.createOscillator();
+            const g = ctx.createGain();
+            o.connect(g); g.connect(ctx.destination);
+            g.gain.value = 0.12;
+            o.frequency.value = freq;
+            o.type = 'sine';
+            g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.3);
+            o.start(); o.stop(ctx.currentTime + 0.3);
+          }, i * 100);
+        });
+        break;
+    }
+  } catch(e) {}
+}
+
+// ===== CONFETTI =====
+function showConfetti() {
+  const colors = ['#E53935', '#1E88E5', '#FFD600', '#4CAF50', '#FF9800', '#9C27B0'];
+  for (let i = 0; i < 60; i++) {
+    const particle = document.createElement('div');
+    particle.className = 'confetti-particle';
+    particle.style.left = Math.random() * 100 + 'vw';
+    particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+    particle.style.width = (Math.random() * 8 + 6) + 'px';
+    particle.style.height = (Math.random() * 8 + 6) + 'px';
+    particle.style.animationDuration = (Math.random() * 2 + 2) + 's';
+    particle.style.animationDelay = (Math.random() * 1) + 's';
+    document.body.appendChild(particle);
+    setTimeout(() => particle.remove(), 5000);
+  }
+  playSound('ultra');
+}
+
+// ===== INIT ON LOAD =====
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
